@@ -3,14 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api from "@/lib/api";
 import { useApp } from "@/contexts/AppContext";
 import { t } from "@/lib/i18n";
-import { COUNTRIES, getCountryByDial } from "@/lib/countries";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import CountryPicker from "@/components/CountryPicker";
 import { toast } from "sonner";
 
 export default function Checkout() {
@@ -28,7 +21,6 @@ export default function Checkout() {
     payment_method: "cod",
   });
   const [loading, setLoading] = useState(false);
-  const country = getCountryByDial(dial);
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -71,28 +63,8 @@ export default function Checkout() {
         </h1>
         <div className="space-y-3">
           <Input testid="co-name" required placeholder={t(lang, "your_name")} value={form.customer_name} onChange={(v) => set("customer_name", v)} />
-          <div className="flex gap-2 border-2 border-black">
-            <Select value={dial} onValueChange={setDial}>
-              <SelectTrigger className="w-32 rounded-none border-0 border-e-2 border-black h-12 focus:ring-0" data-testid="co-country-select">
-                <SelectValue>
-                  <span className="flex items-center gap-2">
-                    <span className="text-lg">{country.flag}</span>
-                    <span className="text-sm font-bold">{country.dial}</span>
-                  </span>
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent className="bg-white border-2 border-black rounded-none max-h-72">
-                {COUNTRIES.map((c) => (
-                  <SelectItem key={c.code} value={c.dial} className="rounded-none">
-                    <span className="flex items-center gap-2">
-                      <span className="text-lg">{c.flag}</span>
-                      <span className="text-sm">{lang === "ar" ? c.name_ar : c.name_en}</span>
-                      <span className="text-xs text-black/60">{c.dial}</span>
-                    </span>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <div className="flex gap-0 border-[1.5px] pb-border pb-rounded overflow-hidden">
+            <CountryPicker value={dial} onChange={setDial} testid="co-country" />
             <input
               data-testid="co-phone"
               required

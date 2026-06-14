@@ -1,16 +1,10 @@
 import React, { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import CountryPicker from "@/components/CountryPicker";
 import { useApp } from "@/contexts/AppContext";
 import { t } from "@/lib/i18n";
-import { COUNTRIES, getCountryByDial } from "@/lib/countries";
+import { getCountryByDial } from "@/lib/countries";
 import api from "@/lib/api";
 import { toast } from "sonner";
 import { Mail, Phone, Lock, User as UserIcon } from "lucide-react";
@@ -206,31 +200,8 @@ function PhoneForm({ onAuthed }) {
   if (step === 1) {
     return (
       <form onSubmit={sendOtp} className="space-y-3" data-testid="auth-phone-form">
-        <div className="flex gap-2 border-2 border-black">
-          <Select value={dial} onValueChange={setDial}>
-            <SelectTrigger
-              data-testid="phone-country-select"
-              className="w-32 rounded-none border-0 border-e-2 border-black bg-white h-12 focus:ring-0"
-            >
-              <SelectValue>
-                <span className="flex items-center gap-2">
-                  <span className="text-lg">{country.flag}</span>
-                  <span className="text-sm font-bold">{country.dial}</span>
-                </span>
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent className="bg-white border-2 border-black rounded-none max-h-72">
-              {COUNTRIES.map((c) => (
-                <SelectItem key={c.code} value={c.dial} className="rounded-none focus:bg-black focus:text-white">
-                  <span className="flex items-center gap-2">
-                    <span className="text-lg">{c.flag}</span>
-                    <span className="text-sm">{lang === "ar" ? c.name_ar : c.name_en}</span>
-                    <span className="text-xs text-black/60">{c.dial}</span>
-                  </span>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="flex gap-0 border-[1.5px] pb-border pb-rounded overflow-hidden">
+          <CountryPicker value={dial} onChange={setDial} testid="phone-country" />
           <input
             data-testid="phone-input"
             required
@@ -244,7 +215,7 @@ function PhoneForm({ onAuthed }) {
         <button
           data-testid="phone-send-otp"
           disabled={loading}
-          className="w-full bg-black text-white h-12 font-bold tracking-widest text-sm disabled:opacity-50"
+          className="w-full pb-bg-primary text-[var(--pb-color-primary-foreground)] h-12 font-bold tracking-widest text-sm disabled:opacity-50 pb-rounded"
         >
           {t(lang, "send_otp")}
         </button>

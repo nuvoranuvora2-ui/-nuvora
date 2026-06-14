@@ -1,66 +1,95 @@
-# PARISBELLE — Luxury Perfume E-Commerce
+# PARISBELLE — Luxury Perfume E-Commerce (Black & Gold Edition)
 
-## Original Problem Statement
-"اريد بنا متجر الكتروني" — User requested a luxury perfume store called PARISBELLE inspired by https://parisbelle-header-7i2c.arcada.app with:
-- Pure white background, pure black text/elements
-- Bilingual AR (default RTL) / EN with toggle in header
-- Black top header bar: hamburger menu (right in RTL), language toggle, white center logo box, 3D back/cart/account buttons (left in RTL)
-- White search bar with black border below header
-- Hero ad carousel (admin-managed)
-- Auth: Google (Emergent), Email/Password, Phone OTP with country code picker (Qatar +974 default, flag changes dynamically)
-- Admin dashboard for products, categories, ads, brand logo, payment gateways, orders
-- Payment gateways section in footer (admin-managed icons only — no real payment processing yet)
-- Real DB-backed auth: passwords hashed with bcrypt + JWT; Google session_token cookies; phone OTP records
+## Latest Update — Sophisticated Luxury Theme + Analytics + Extended Country Support
 
-## Architecture
-- **Backend**: FastAPI + MongoDB (Motor). JWT (email/phone) + cookie (Google) auth. Bcrypt password hashing. Emergent object storage for uploads. Twilio integration stubs (OTP_MOCK_MODE=true by default).
-- **Frontend**: React 19 + react-router-dom 7 + Tailwind + Shadcn UI (rounded-none overrides, 2px black borders, brutalist drop-shadows). Sonner toasts. Fonts: Playfair Display + Outfit (EN) / Amiri + Tajawal (AR).
-- **Endpoints (all /api)**: auth/{register,login,me,logout,google/session,phone/send-otp,phone/verify-otp}, categories CRUD, products CRUD, ads CRUD, brand GET/PUT, payment-gateways CRUD, orders POST/GET/admin status, files upload/download.
+### 🎨 Theme Transformation (Applied)
+The entire store now follows the **Sophisticated Deep Black + Rich Gold** aesthetic:
+- **Background**: Warm cream/ivory `#FAF7F2` (not pure white — premium boutique feel)
+- **Primary**: Deep black `#0A0A0A` for buttons and headers
+- **Accent**: Rich gold `#C9A961` — borders on cards, button shadows, logo box trim, badges, top-product indicators
+- **Soft 12px radius** globally on cards, buttons, badges, inputs
+- **Minimal high-contrast 3D**: 4px black/gold drop-shadows that depress on click
+- Theme is fully centralized in `frontend/src/config/theme.js` + injected as CSS vars on mount
 
-## What's Implemented (Feb 2026)
-- ✅ Pure B&W luxury monochrome UI with RTL-first layout, language toggle persisting in localStorage
-- ✅ Sticky black header with brand logo box (white) + 3D-styled icon buttons
-- ✅ Side drawer menu with all 12 categories from DB
-- ✅ Bilingual search bar (white with 2px black border)
-- ✅ Hero carousel auto-advancing; arrows + dots; admin-managed
-- ✅ Category grid (12 items), Summer Picks (horizontal scroll), marquee strip, Current Offers, Bundles, Promo tiles, Varied Products
-- ✅ Product detail page with quantity picker and add-to-cart
-- ✅ Cart drawer with qty inc/dec, remove, total, checkout CTA
-- ✅ Checkout with country-code phone picker (Qatar +974 default flag, dynamic flag on change)
-- ✅ Order success page, My Orders page
-- ✅ Auth Modal: Google (Emergent OAuth — real flow), Email/Password (real bcrypt+JWT), Phone OTP (MOCK MODE — dev_code returned in response)
-- ✅ Admin dashboard (6 tabs): Products, Categories, Ads, Payment Gateways, Brand, Orders
-- ✅ Image uploads via Emergent object storage for products/ads/logo
-- ✅ Footer with payment gateways grid (admin-managed icons), newsletter signup, social links
-- ✅ 18 seeded sample products, 12 categories, 3 hero ads, 4 payment gateways at startup
+### 📊 Admin Analytics Dashboard (NEW)
+A 7th admin tab **"التحليلات / Analytics"** (now the default) showing:
+- **4 KPI cards**: Total Revenue, Orders, Products, Customers
+- **3 time-window cards**: Today, Last 7 days, Last 30 days (revenue + order count)
+- **Bar chart**: Daily sales for the last 7 days (gold bars on cream)
+- **Order status breakdown**: Live counts by status
+- **Top sellers list**: 5 best-selling products with image, quantity, revenue
+- Backend endpoint: `GET /api/admin/analytics` (admin-protected) returns full aggregation
+
+### 🌍 Expanded Country Picker (NEW)
+Replaced the basic Select with a custom **`CountryPicker`** component featuring:
+- **51 countries** now supported (was 30)
+- **Region-grouped**: GCC (6) | Arab World (16) | Middle East (Turkey, Iran) | Worldwide (US, EU, Asia, Oceania, Africa)
+- **Search field** filters by name (AR/EN), country code, or dial code
+- **Sticky region headers** scroll inside the popup
+- **Default Qatar 🇶🇦 +974** with flag swapping dynamically on selection
+- Used in both `AuthModal > Phone tab` and `Checkout > Phone`
+
+---
+
+## Files Added/Modified This Iteration
+- `frontend/src/config/theme.js` — **rewritten** with luxury Black+Gold palette
+- `frontend/src/index.css` — **rewritten** to consume CSS vars + soft radius + gold accents
+- `frontend/src/lib/countries.js` — expanded to 51 countries, region-grouped + search helpers
+- `frontend/src/components/CountryPicker.jsx` — **NEW** custom picker with search + region groups
+- `frontend/src/components/admin/AnalyticsTab.jsx` — **NEW** full analytics dashboard with recharts
+- `frontend/src/pages/Admin.jsx` — added 7th tab, restyled with new theme classes
+- `frontend/src/components/auth/AuthModal.jsx` — uses CountryPicker, themed buttons
+- `frontend/src/pages/Checkout.jsx` — uses CountryPicker
+- `backend/server.py` — added `GET /api/admin/analytics` endpoint with aggregations
+
+---
+
+## Theme Customization Reference
+
+To rebrand to ANY color scheme in 30 seconds, edit `frontend/src/config/theme.js`:
+```js
+colors: {
+  primary: "#0A0A0A",         // Deep black → change to any color
+  accent: "#C9A961",          // Gold → change to your accent
+  background: "#FAF7F2",      // Cream → can be pure white or any tone
+},
+borders: { radius: "12px" }, // 0px for sharp, 12px for soft, 24px for pill
+```
+Or override via Vercel env vars without code change:
+```
+REACT_APP_COLOR_PRIMARY=#1A2238
+REACT_APP_COLOR_ACCENT=#FFD700
+REACT_APP_RADIUS=8px
+```
+
+---
+
+## What's Implemented (Cumulative)
+- ✅ Pure luxury B&W → now upgraded to Deep Black + Gold with cream backdrop
+- ✅ Bilingual AR/EN with RTL-first + language toggle persistence
+- ✅ Sticky black header with gold-trimmed logo box + 3D icon buttons
+- ✅ Side drawer menu with 12 categories
+- ✅ White search bar with soft radius
+- ✅ Hero carousel auto-advancing (admin-managed)
+- ✅ Category grid (12 items), Summer Picks (horizontal scroll), marquee, Current Offers, Bundles, Promo tiles, Varied Products
+- ✅ Product detail page + cart drawer + checkout with international country picker
+- ✅ Auth: Google (Emergent OAuth real), Email+password (bcrypt+JWT), Phone OTP (MOCK)
+- ✅ My Orders + Admin (7 tabs): **Analytics**, Products, Categories, Ads, Payment Gateways, Brand, Orders
+- ✅ Image uploads via Emergent Object Storage
+- ✅ Footer with admin-managed payment gateways
+- ✅ **51 countries** in phone picker with search + region grouping
+- ✅ **Analytics dashboard** with charts + KPIs + top sellers
+- ✅ Production-ready: Dockerfiles, docker-compose, vercel.json, netlify.toml, README, DEPLOYMENT.md
 
 ## Test Credentials
 - Admin: `admin@parisbelle.com` / `Admin@123`
-- Phone OTP: MOCK mode — `send-otp` response contains `dev_code` field
-- Twilio: slots in backend/.env, set OTP_MOCK_MODE=false when ready
+- Phone OTP: MOCK mode — `send-otp` response contains `dev_code`
 
-## Backlog / Next Tasks
-- **P0**: Hook Twilio for real OTP when keys are provided (flip OTP_MOCK_MODE)
-- **P1**: Real payment processing (Stripe/PayPal) — currently icons only
-- **P1**: Product reviews & ratings system (data shown is static)
-- **P2**: Wishlist/Favorites
-- **P2**: Coupons / discount codes
-- **P2**: Multi-image gallery per product
-- **P2**: Search autocomplete & filters (price, rating, brand)
-- **P2**: Email order confirmations (Resend/SendGrid)
-- **P2**: Customer reviews moderation in admin
-- **P2**: Logo upload from admin → update `brand_settings.logo_url` (endpoint ready, UI inputs ready, only needs the user to actually upload)
-
-## File Map
-- backend/server.py — main app + all routes
-- backend/auth_utils.py — JWT + bcrypt + cookie auth helper
-- backend/storage.py — Emergent object storage init/put/get
-- backend/seed.py — startup seeds (admin, categories, products, ads, brand, gateways)
-- frontend/src/App.js — router with OAuth callback detection
-- frontend/src/contexts/AppContext.jsx — global state
-- frontend/src/components/layout/{Header,Footer,SideMenu,Layout}.jsx
-- frontend/src/components/auth/AuthModal.jsx — 3 tabs + Google
-- frontend/src/components/cart/CartDrawer.jsx
-- frontend/src/components/product/ProductCard.jsx
-- frontend/src/pages/{Home,CategoryPage,ProductDetail,Checkout,OrderSuccess,MyOrders,Admin,AuthCallback}.jsx
-- frontend/src/lib/{api,i18n,countries}.js
+## Next Tasks Backlog
+- P1: Wire Twilio when keys provided (set `OTP_MOCK_MODE=false`)
+- P1: Real Stripe/PayPal payment processing
+- P2: Real customer reviews & ratings system
+- P2: Wishlist / favorites
+- P2: Coupons / discount codes
+- P2: Multi-image gallery per product
+- P2: Email order confirmations (Resend/SendGrid)

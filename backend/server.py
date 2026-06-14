@@ -639,6 +639,110 @@ async def update_order_status(oid: str, status: str = Query(...), admin=Depends(
     return await db.orders.find_one({"id": oid}, {"_id": 0})
 
 
+# ---------- ADMIN ANALYTICS ----------
+@api.get("/admin/analytics")
+async def admin_analytics(admin=Depends(admin_required)):
+    """Aggregate sales metrics: totals, daily series (last 7 days), top products."""
+    from collections import defaultdict
+    orders = await db.orders.find({}, {"_id": 0}).to_list(5000)
+    now = datetime.now(timezone.utc)
+    today = now.date()
+    week_ago = (now - timedelta(days=7)).date()
+    month_ago = (now - timedelta(days=30)).date()
+
+    total_revenue = 0.0
+    revenue_today = 0.0
+    revenue_week = 0.0
+    revenue_month = 0.0
+    orders_today = 0
+    orders_week = 0
+    orders_month = 0
+    by_status = defaultdict(int)
+    daily = defaultdict(float)
+    product_qty = defaultdict(int)
+    product_rev = defaultdict(float)
+    product_meta = {}
+
+    for o in orders:
+        total = float(o.get("total") or 0)
+        total_revenue += total
+        by_status[o.get("status", "pending")] += 1
+        created = o.get("created_at")
+        if isinstance(created, str):
+            try:
+                created = datetime.fromisoformat(created)
+            except Exception:
+                continue
+        if not created:
+            continue
+        if created.tzinfo is None:
+            created = created.replace(tzinfo=timezone.utc)
+        d = created.date()
+        if d >= week_ago:
+            daily[d.isoformat()] += total
+        if d == today:
+            revenue_today += total
+            orders_today += 1
+        if d >= week_ago:
+            revenue_week += total
+            orders_week += 1
+        if d >= month_ago:
+            revenue_month += total
+            orders_month += 1
+        for item in o.get("items", []):
+            pid = item.get("product_id")
+            qty = int(item.get("quantity") or 0)
+            line = float(item.get("line_total") or item.get("price", 0) * qty)
+            product_qty[pid] += qty
+            product_rev[pid] += line
+            if pid and pid not in product_meta:
+                product_meta[pid] = {
+                    "name_ar": item.get("name_ar"),
+                    "name_en": item.get("name_en"),
+                    "image_url": item.get("image_url"),
+                    "price": item.get("price"),
+                }
+
+    # Build 7-day series (fills missing days with 0)
+    daily_series = []
+    for i in range(6, -1, -1):
+        d = (now - timedelta(days=i)).date().isoformat()
+        daily_series.append({"date": d, "total": round(daily.get(d, 0.0), 2)})
+
+    # Top 5 products by quantity
+    top_products = sorted(
+        [
+            {
+                "product_id": pid,
+                "quantity": product_qty[pid],
+                "revenue": round(product_rev[pid], 2),
+                **(product_meta.get(pid) or {}),
+            }
+            for pid in product_qty
+        ],
+        key=lambda x: x["quantity"],
+        reverse=True,
+    )[:5]
+
+    total_products = await db.products.count_documents({})
+    total_users = await db.users.count_documents({})
+
+    return {
+        "totals": {
+            "revenue": round(total_revenue, 2),
+            "orders": len(orders),
+            "products": total_products,
+            "users": total_users,
+        },
+        "today": {"revenue": round(revenue_today, 2), "orders": orders_today},
+        "week": {"revenue": round(revenue_week, 2), "orders": orders_week},
+        "month": {"revenue": round(revenue_month, 2), "orders": orders_month},
+        "by_status": dict(by_status),
+        "daily_series": daily_series,
+        "top_products": top_products,
+    }
+
+
 # ---------- FILE UPLOAD ----------
 @api.post("/files/upload")
 async def upload_file(file: UploadFile = File(...), admin=Depends(admin_required)):

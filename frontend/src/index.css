@@ -4,31 +4,35 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap");
 
-/* Theme variables are written at runtime by config/theme.js -> applyTheme().
-   Defaults below keep first-paint correct before JS hydrates. */
+/* Theme variables — written at runtime by config/theme.js. Defaults match the LUXURY BLACK & GOLD palette. */
 :root {
-    --pb-color-primary: #000000;
-    --pb-color-primary-foreground: #ffffff;
+    --pb-color-primary: #0a0a0a;
+    --pb-color-primary-foreground: #faf7f2;
     --pb-color-secondary: #ffffff;
-    --pb-color-secondary-foreground: #000000;
-    --pb-color-accent: #000000;
-    --pb-color-background: #ffffff;
+    --pb-color-secondary-foreground: #0a0a0a;
+    --pb-color-accent: #c9a961;
+    --pb-color-accent-foreground: #0a0a0a;
+    --pb-color-background: #faf7f2;
     --pb-color-surface: #ffffff;
-    --pb-color-border: #000000;
-    --pb-color-text: #000000;
-    --pb-color-text-muted: #555555;
+    --pb-color-border: #0a0a0a;
+    --pb-color-border-soft: #c9a961;
+    --pb-color-text: #0a0a0a;
+    --pb-color-text-muted: #6b6258;
 
-    --pb-radius: 0px;
-    --pb-border-width: 2px;
+    --pb-radius: 12px;
+    --pb-radius-sm: 8px;
+    --pb-border-width: 1.5px;
 
     --pb-font-ar-body: "Tajawal", "Amiri", sans-serif;
     --pb-font-ar-head: "Amiri", "Tajawal", serif;
     --pb-font-en-body: "Outfit", -apple-system, sans-serif;
     --pb-font-en-head: "Playfair Display", serif;
 
-    --pb-shadow-3d: 3px 3px 0 0 #000000;
-    --pb-shadow-3d-dark: 3px 3px 0 0 #ffffff;
-    --pb-shadow-card: 4px 4px 0 0 #000000;
+    --pb-shadow-3d: 4px 4px 0 0 #0a0a0a;
+    --pb-shadow-3d-dark: 4px 4px 0 0 #c9a961;
+    --pb-shadow-card: 6px 6px 0 0 #0a0a0a;
+    --pb-shadow-soft: 0 4px 14px 0 rgba(10, 10, 10, 0.1);
+    --pb-shadow-gold: 0 0 0 2px #c9a961;
 
     --pb-header-h: 5rem;
     --pb-max-w: 80rem;
@@ -68,26 +72,26 @@ html[lang="en"] .pb-display {
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 0%;
+        --background: 36 30% 96%;
+        --foreground: 0 0% 4%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 0%;
+        --card-foreground: 0 0% 4%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 0%;
-        --primary: 0 0% 0%;
-        --primary-foreground: 0 0% 100%;
-        --secondary: 0 0% 96%;
-        --secondary-foreground: 0 0% 0%;
-        --muted: 0 0% 96%;
-        --muted-foreground: 0 0% 33%;
-        --accent: 0 0% 0%;
-        --accent-foreground: 0 0% 100%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 100%;
-        --border: 0 0% 0%;
-        --input: 0 0% 0%;
-        --ring: 0 0% 0%;
-        --radius: 0rem;
+        --popover-foreground: 0 0% 4%;
+        --primary: 0 0% 4%;
+        --primary-foreground: 36 30% 96%;
+        --secondary: 36 20% 92%;
+        --secondary-foreground: 0 0% 4%;
+        --muted: 36 20% 92%;
+        --muted-foreground: 35 8% 38%;
+        --accent: 41 47% 59%;
+        --accent-foreground: 0 0% 4%;
+        --destructive: 0 70% 42%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 4%;
+        --input: 0 0% 4%;
+        --ring: 41 47% 59%;
+        --radius: 0.75rem;
     }
 }
 
@@ -100,67 +104,125 @@ html[lang="en"] .pb-display {
     }
 }
 
-/* Brutalist 3D push buttons – themable via CSS vars */
+/* === Brutalist 3D push buttons — themed via CSS vars === */
 .pb-3d {
-    @apply border-2 inline-flex items-center justify-center transition-all;
-    border-color: var(--pb-color-border);
+    border: var(--pb-border-width) solid var(--pb-color-border);
     background: var(--pb-color-secondary);
     color: var(--pb-color-secondary-foreground);
     box-shadow: var(--pb-shadow-3d);
     border-radius: var(--pb-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
 }
 html[dir="rtl"] .pb-3d {
-    box-shadow: -3px 3px 0 0 var(--pb-color-border);
+    box-shadow: -4px 4px 0 0 var(--pb-color-border);
 }
 .pb-3d:hover {
     transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0 0 var(--pb-color-border);
+    box-shadow: 3px 3px 0 0 var(--pb-color-border);
+    border-color: var(--pb-color-accent);
 }
 html[dir="rtl"] .pb-3d:hover {
     transform: translate(-1px, 1px);
-    box-shadow: -2px 2px 0 0 var(--pb-color-border);
+    box-shadow: -3px 3px 0 0 var(--pb-color-border);
 }
 .pb-3d:active {
-    transform: translate(3px, 3px);
+    transform: translate(4px, 4px);
     box-shadow: none;
 }
 html[dir="rtl"] .pb-3d:active {
-    transform: translate(-3px, 3px);
+    transform: translate(-4px, 4px);
     box-shadow: none;
 }
 
 .pb-3d-dark {
-    @apply border-2 inline-flex items-center justify-center transition-all;
-    border-color: var(--pb-color-secondary);
+    border: var(--pb-border-width) solid var(--pb-color-accent);
     background: var(--pb-color-primary);
     color: var(--pb-color-primary-foreground);
     box-shadow: var(--pb-shadow-3d-dark);
     border-radius: var(--pb-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
 }
 html[dir="rtl"] .pb-3d-dark {
-    box-shadow: -3px 3px 0 0 var(--pb-color-secondary);
+    box-shadow: -4px 4px 0 0 var(--pb-color-accent);
+}
+.pb-3d-dark:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 3px 3px 0 0 var(--pb-color-accent);
+}
+html[dir="rtl"] .pb-3d-dark:hover {
+    transform: translate(-1px, 1px);
+    box-shadow: -3px 3px 0 0 var(--pb-color-accent);
+}
+.pb-3d-dark:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+html[dir="rtl"] .pb-3d-dark:active {
+    transform: translate(-4px, 4px);
+    box-shadow: none;
 }
 
+/* === Cards === */
 .pb-card {
-    @apply bg-white border-2 transition-transform;
-    border-color: var(--pb-color-border);
+    background: var(--pb-color-surface);
+    border: var(--pb-border-width) solid var(--pb-color-border);
     border-radius: var(--pb-radius);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    overflow: hidden;
 }
 .pb-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--pb-shadow-card);
+    border-color: var(--pb-color-accent);
 }
 html[dir="rtl"] .pb-card:hover {
-    box-shadow: -4px 4px 0 0 var(--pb-color-border);
+    box-shadow: -6px 6px 0 0 var(--pb-color-border);
 }
 
+/* === Gold accent line === */
+.pb-gold-line {
+    position: relative;
+}
+.pb-gold-line::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pb-color-accent),
+        transparent
+    );
+}
+
+/* === Marquee === */
 @keyframes pb-marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 @keyframes pb-marquee-rtl {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
 }
 html[dir="rtl"] .pb-marquee-track {
     animation: pb-marquee-rtl 35s linear infinite;
@@ -169,29 +231,90 @@ html[dir="ltr"] .pb-marquee-track {
     animation: pb-marquee 35s linear infinite;
 }
 
+/* === Scroll === */
 .pb-scroll-x {
     overflow-x: auto;
     scrollbar-width: none;
 }
-.pb-scroll-x::-webkit-scrollbar { display: none; }
+.pb-scroll-x::-webkit-scrollbar {
+    display: none;
+}
 
+/* === Badges === */
 .pb-badge {
-    @apply absolute top-0 px-2 py-1 text-xs font-bold tracking-wider;
+    position: absolute;
+    top: 8px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
     background: var(--pb-color-primary);
     color: var(--pb-color-primary-foreground);
+    border-radius: var(--pb-radius-sm);
+    z-index: 2;
 }
-html[dir="rtl"] .pb-badge { right: 0; }
-html[dir="ltr"] .pb-badge { left: 0; }
+html[dir="rtl"] .pb-badge {
+    right: 8px;
+}
+html[dir="ltr"] .pb-badge {
+    left: 8px;
+}
+.pb-badge-gold {
+    background: var(--pb-color-accent);
+    color: var(--pb-color-accent-foreground);
+}
 
+/* === Logo box === */
 .pb-logo-box {
-    @apply px-4 py-1 font-bold tracking-[0.25em] border-2;
+    padding: 6px 16px;
+    font-weight: bold;
+    letter-spacing: 0.25em;
     background: var(--pb-color-secondary);
     color: var(--pb-color-secondary-foreground);
-    border-color: var(--pb-color-secondary);
+    border: 2px solid var(--pb-color-accent);
+    border-radius: var(--pb-radius);
     font-family: var(--pb-font-en-head);
 }
 
+/* === Utilities exposed for components === */
+.pb-bg-bg {
+    background-color: var(--pb-color-background);
+}
+.pb-bg-surface {
+    background-color: var(--pb-color-surface);
+}
+.pb-bg-primary {
+    background-color: var(--pb-color-primary);
+}
+.pb-text-primary {
+    color: var(--pb-color-primary);
+}
+.pb-text-fg {
+    color: var(--pb-color-text);
+}
+.pb-text-muted {
+    color: var(--pb-color-text-muted);
+}
+.pb-text-gold {
+    color: var(--pb-color-accent);
+}
+.pb-bg-gold {
+    background-color: var(--pb-color-accent);
+}
+.pb-border {
+    border-color: var(--pb-color-border);
+}
+.pb-border-gold {
+    border-color: var(--pb-color-accent);
+}
+.pb-rounded {
+    border-radius: var(--pb-radius);
+}
+.pb-rounded-sm {
+    border-radius: var(--pb-radius-sm);
+}
+
 ::selection {
-    background: var(--pb-color-primary);
-    color: var(--pb-color-primary-foreground);
+    background: var(--pb-color-accent);
+    color: var(--pb-color-accent-foreground);
 }

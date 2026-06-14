@@ -6,6 +6,7 @@ import { t } from "@/lib/i18n";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { Upload, Pencil, Trash2, Plus, Save } from "lucide-react";
+import AnalyticsTab from "@/components/admin/AnalyticsTab";
 
 export default function Admin() {
   const { user, lang, loadingUser } = useApp();
@@ -22,22 +23,23 @@ export default function Admin() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8" data-testid="admin-page">
-      <h1 className="pb-display text-4xl sm:text-5xl font-bold mb-6 border-b-2 border-black pb-3">
+      <h1 className="pb-display text-4xl sm:text-5xl font-bold mb-6 border-b-[1.5px] pb-border pb-3 pb-gold-line">
         {t(lang, "admin_dashboard")}
       </h1>
-      <Tabs defaultValue="products">
-        <TabsList className="bg-white border-2 border-black rounded-none p-0 h-auto flex flex-wrap">
-          {["products", "categories", "ads", "payment", "brand", "orders"].map((k) => (
+      <Tabs defaultValue="analytics">
+        <TabsList className="pb-bg-surface border-[1.5px] pb-border pb-rounded p-0 h-auto flex flex-wrap">
+          {["analytics", "products", "categories", "ads", "payment", "brand", "orders"].map((k) => (
             <TabsTrigger
               key={k}
               value={k}
               data-testid={`admin-tab-${k}`}
-              className="rounded-none data-[state=active]:bg-black data-[state=active]:text-white font-bold tracking-wider text-xs sm:text-sm py-3 px-4 sm:px-6"
+              className="rounded-none data-[state=active]:pb-bg-primary data-[state=active]:text-[var(--pb-color-primary-foreground)] font-bold tracking-wider text-xs sm:text-sm py-3 px-4 sm:px-5"
             >
               {labelFor(k, lang)}
             </TabsTrigger>
           ))}
         </TabsList>
+        <TabsContent value="analytics" className="pt-6"><AnalyticsTab /></TabsContent>
         <TabsContent value="products" className="pt-6"><ProductsTab /></TabsContent>
         <TabsContent value="categories" className="pt-6"><CategoriesTab /></TabsContent>
         <TabsContent value="ads" className="pt-6"><AdsTab /></TabsContent>
@@ -51,8 +53,8 @@ export default function Admin() {
 
 function labelFor(k, lang) {
   const labels = {
-    ar: { products: "المنتجات", categories: "الأقسام", ads: "الإعلانات", payment: "بوابات الدفع", brand: "العلامة التجارية", orders: "الطلبات" },
-    en: { products: "Products", categories: "Categories", ads: "Ads", payment: "Payment", brand: "Brand", orders: "Orders" },
+    ar: { analytics: "التحليلات", products: "المنتجات", categories: "الأقسام", ads: "الإعلانات", payment: "بوابات الدفع", brand: "العلامة التجارية", orders: "الطلبات" },
+    en: { analytics: "Analytics", products: "Products", categories: "Categories", ads: "Ads", payment: "Payment", brand: "Brand", orders: "Orders" },
   };
   return labels[lang][k];
 }
