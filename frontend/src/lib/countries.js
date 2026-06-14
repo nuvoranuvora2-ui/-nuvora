@@ -1,0 +1,36 @@
+export const COUNTRIES = [
+  { code: "QA", name_en: "Qatar", name_ar: "قطر", dial: "+974", flag: "🇶🇦" },
+  { code: "SA", name_en: "Saudi Arabia", name_ar: "السعودية", dial: "+966", flag: "🇸🇦" },
+  { code: "AE", name_en: "UAE", name_ar: "الإمارات", dial: "+971", flag: "🇦🇪" },
+  { code: "KW", name_en: "Kuwait", name_ar: "الكويت", dial: "+965", flag: "🇰🇼" },
+  { code: "BH", name_en: "Bahrain", name_ar: "البحرين", dial: "+973", flag: "🇧🇭" },
+  { code: "OM", name_en: "Oman", name_ar: "عمان", dial: "+968", flag: "🇴🇲" },
+  { code: "EG", name_en: "Egypt", name_ar: "مصر", dial: "+20", flag: "🇪🇬" },
+  { code: "JO", name_en: "Jordan", name_ar: "الأردن", dial: "+962", flag: "🇯🇴" },
+  { code: "LB", name_en: "Lebanon", name_ar: "لبنان", dial: "+961", flag: "🇱🇧" },
+  { code: "IQ", name_en: "Iraq", name_ar: "العراق", dial: "+964", flag: "🇮🇶" },
+  { code: "SY", name_en: "Syria", name_ar: "سوريا", dial: "+963", flag: "🇸🇾" },
+  { code: "YE", name_en: "Yemen", name_ar: "اليمن", dial: "+967", flag: "🇾🇪" },
+  { code: "PS", name_en: "Palestine", name_ar: "فلسطين", dial: "+970", flag: "🇵🇸" },
+  { code: "MA", name_en: "Morocco", name_ar: "المغرب", dial: "+212", flag: "🇲🇦" },
+  { code: "TN", name_en: "Tunisia", name_ar: "تونس", dial: "+216", flag: "🇹🇳" },
+  { code: "DZ", name_en: "Algeria", name_ar: "الجزائر", dial: "+213", flag: "🇩🇿" },
+  { code: "LY", name_en: "Libya", name_ar: "ليبيا", dial: "+218", flag: "🇱🇾" },
+  { code: "SD", name_en: "Sudan", name_ar: "السودان", dial: "+249", flag: "🇸🇩" },
+  { code: "TR", name_en: "Turkey", name_ar: "تركيا", dial: "+90", flag: "🇹🇷" },
+  { code: "US", name_en: "United States", name_ar: "أمريكا", dial: "+1", flag: "🇺🇸" },
+  { code: "GB", name_en: "United Kingdom", name_ar: "بريطانيا", dial: "+44", flag: "🇬🇧" },
+  { code: "FR", name_en: "France", name_ar: "فرنسا", dial: "+33", flag: "🇫🇷" },
+  { code: "DE", name_en: "Germany", name_ar: "ألمانيا", dial: "+49", flag: "🇩🇪" },
+  { code: "IT", name_en: "Italy", name_ar: "إيطاليا", dial: "+39", flag: "🇮🇹" },
+  { code: "ES", name_en: "Spain", name_ar: "إسبانيا", dial: "+34", flag: "🇪🇸" },
+  { code: "IN", name_en: "India", name_ar: "الهند", dial: "+91", flag: "🇮🇳" },
+  { code: "PK", name_en: "Pakistan", name_ar: "باكستان", dial: "+92", flag: "🇵🇰" },
+  { code: "BD", name_en: "Bangladesh", name_ar: "بنغلاديش", dial: "+880", flag: "🇧🇩" },
+  { code: "ID", name_en: "Indonesia", name_ar: "إندونيسيا", dial: "+62", flag: "🇮🇩" },
+  { code: "MY", name_en: "Malaysia", name_ar: "ماليزيا", dial: "+60", flag: "🇲🇾" },
+];
+
+export function getCountryByDial(dial) {
+  return COUNTRIES.find((c) => c.dial === dial) || COUNTRIES[0];
+}
