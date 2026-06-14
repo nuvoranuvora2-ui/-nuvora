@@ -1,0 +1,98 @@
+{
+  "project_name": "PARISBELLE",
+  "app_type": "ecommerce",
+  "theme": "light",
+  "archetype": "Luxury Monochrome (Archetype 4 & 5 Hybrid)",
+  "design_principles": [
+    "Pure white backgrounds with pure black text and elements. No colored gradients.",
+    "RTL-First Layout for Arabic (default), with full LTR support for English.",
+    "Sharp edges (rounded-none) to emphasize a luxury, high-fashion editorial look.",
+    "3D-style elements using stark black drop-shadows or distinct physical depth, especially for icons and the back button.",
+    "High contrast and generous negative space."
+  ],
+  "colors": {
+    "primary": "#000000",
+    "primary_foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "border": "#000000",
+    "text_main": "#000000",
+    "text_muted": "#555555",
+    "accent": "#000000"
+  },
+  "typography": {
+    "fonts": {
+      "english_heading": "'Playfair Display', serif",
+      "english_body": "'Outfit', sans-serif",
+      "arabic_heading": "'Amiri', serif",
+      "arabic_body": "'Tajawal', sans-serif",
+      "install_instructions": "Ensure you load these from Google Fonts in the index.html or global CSS."
+    },
+    "scales": {
+      "h1": "text-4xl md:text-5xl lg:text-6xl tracking-tight font-bold",
+      "h2": "text-2xl md:text-3xl lg:text-4xl font-bold",
+      "h3": "text-xl md:text-2xl font-bold",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm tracking-widest uppercase"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Use Tailwind standard scale, but prioritize wide gaps (e.g., py-16 to py-24 for main sections).",
+    "grid_system": "Strict grid for product lists (2 cols mobile, 4 cols desktop). 12-item grid for categories.",
+    "borders": "Use 1px or 2px solid black (#000000) for containers, search bars, and dividers."
+  },
+  "components": {
+    "header": {
+      "style": "bg-black text-white w-full sticky top-0 z-50 h-16 flex items-center justify-between px-4",
+      "left_side_in_rtl": "Contains 3D Back Button, Account Icon, Cart Icon. (Flex container with gap-4)",
+      "center": "A small white rectangular box `bg-white text-black px-4 py-1 font-bold tracking-widest` containing 'PARISBELLE'",
+      "right_side_in_rtl": "Contains Hamburger Menu and Language Toggle (AR/EN)"
+    },
+    "search_bar": {
+      "style": "bg-white border-2 border-black w-full h-12 flex items-center px-4 my-4 max-w-5xl mx-auto"
+    },
+    "product_card": {
+      "style": "bg-white border border-black p-4 flex flex-col gap-3 relative transition-transform hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_#000000]",
+      "elements": "Discount badge (solid black bg, white text), Product Image, Title, Rating, Price (ر.ي), Add to Cart button (solid black bg, white text, 0 radius)"
+    },
+    "3d_elements": {
+      "instruction": "For the user-requested '3D icons' and '3D back button', use a sharp brutalist box-shadow combined with borders. Example class: `border-2 border-black bg-white text-black shadow-[3px_3px_0px_0px_#000000] active:shadow-none active:translate-y-[3px] active:translate-x-[3px] transition-all`. This simulates a physical 3D button in a monochrome UI."
+    },
+    "auth_modal": {
+      "features": "Tabs or stacked options for Google Auth, Email, and Phone. Phone input MUST include a country code picker with default set to Qatar (+974) and display the Qatar flag dynamically."
+    }
+  },
+  "media": {
+    "hero_carousel": [
+      {
+        "url": "https://images.unsplash.com/photo-1647507653704-bde7f2d6dbf0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBwZXJmdW1lJTIwYm90dGxlJTIwYmxhY2slMjBhbmQlMjB3aGl0ZXxlbnwwfHx8fDE3ODE0NDk1ODl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Black perfume bottle on minimalist stand"
+      },
+      {
+        "url": "https://images.pexels.com/photos/37827335/pexels-photo-37827335.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Elegant monochrome perfume setup"
+      }
+    ],
+    "categories": [
+      {
+        "url": "https://images.unsplash.com/photo-1653885546627-d33840ac0c69?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwcGVyZnVtZSUyMGxpZmVzdHlsZSUyMG1vbm9jaHJvbWV8ZW58MHx8fHwxNzgxNDQ5NTg5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Monochrome lifestyle perfume"
+      },
+      {
+        "url": "https://images.pexels.com/photos/20895892/pexels-photo-20895892.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Close up glass perfume bottle"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the PURE BLACK and PURE WHITE aesthetic. Do not use grayish backgrounds for section differentiation; rely entirely on black borders, typography scale, and negative space.",
+    "Implement the Header exactly as requested: Black background, White center box for the 'PARISBELLE' logo. Pay strict attention to RTL ordering (Right = Menu/Lang, Center = Logo, Left = Cart/Account/3D Back).",
+    "Build the 12-item store category grid using simple bordered boxes.",
+    "Integrate Shadcn UI components but strip away any default subtle grayish borders/radius. Override with `border-black rounded-none`.",
+    "Include RTL support natively via `dir='rtl'` on the HTML tag. Ensure Tailwind's `rtl:` and `ltr:` variants are utilized for margins and paddings where direction matters.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid='cart-icon-btn'`).",
+    "For the ad carousel, implement a full-width slider immediately below the search bar.",
+    "Ensure the application state supports toggling between Arabic (default) and English.",
+    "The 3D styling is critical: apply the physical 3D drop-shadow utility class to the back button and key icon wrappers to fulfill the user's specific request for 3D elements in a flat UI."
+  ]
+}
