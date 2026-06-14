@@ -4,37 +4,65 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap");
 
+/* Theme variables are written at runtime by config/theme.js -> applyTheme().
+   Defaults below keep first-paint correct before JS hydrates. */
+:root {
+    --pb-color-primary: #000000;
+    --pb-color-primary-foreground: #ffffff;
+    --pb-color-secondary: #ffffff;
+    --pb-color-secondary-foreground: #000000;
+    --pb-color-accent: #000000;
+    --pb-color-background: #ffffff;
+    --pb-color-surface: #ffffff;
+    --pb-color-border: #000000;
+    --pb-color-text: #000000;
+    --pb-color-text-muted: #555555;
+
+    --pb-radius: 0px;
+    --pb-border-width: 2px;
+
+    --pb-font-ar-body: "Tajawal", "Amiri", sans-serif;
+    --pb-font-ar-head: "Amiri", "Tajawal", serif;
+    --pb-font-en-body: "Outfit", -apple-system, sans-serif;
+    --pb-font-en-head: "Playfair Display", serif;
+
+    --pb-shadow-3d: 3px 3px 0 0 #000000;
+    --pb-shadow-3d-dark: 3px 3px 0 0 #ffffff;
+    --pb-shadow-card: 4px 4px 0 0 #000000;
+
+    --pb-header-h: 5rem;
+    --pb-max-w: 80rem;
+}
+
 html {
-    background: #ffffff;
+    background: var(--pb-color-background);
 }
 
 body {
     margin: 0;
-    background: #ffffff;
-    color: #000000;
+    background: var(--pb-color-background);
+    color: var(--pb-color-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* Language-direction-aware font stacks */
 html[lang="ar"] body {
-    font-family: "Tajawal", "Amiri", sans-serif;
+    font-family: var(--pb-font-ar-body);
 }
 html[lang="en"] body {
-    font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--pb-font-en-body);
 }
-
 html[lang="ar"] h1,
 html[lang="ar"] h2,
 html[lang="ar"] h3,
 html[lang="ar"] .pb-display {
-    font-family: "Amiri", "Tajawal", serif;
+    font-family: var(--pb-font-ar-head);
 }
 html[lang="en"] h1,
 html[lang="en"] h2,
 html[lang="en"] h3,
 html[lang="en"] .pb-display {
-    font-family: "Playfair Display", serif;
+    font-family: var(--pb-font-en-head);
     letter-spacing: -0.01em;
 }
 
@@ -72,21 +100,25 @@ html[lang="en"] .pb-display {
     }
 }
 
-/* 3D brutalist push button utility */
+/* Brutalist 3D push buttons – themable via CSS vars */
 .pb-3d {
-    @apply border-2 border-black bg-white text-black inline-flex items-center justify-center transition-all;
-    box-shadow: 3px 3px 0 0 #000000;
+    @apply border-2 inline-flex items-center justify-center transition-all;
+    border-color: var(--pb-color-border);
+    background: var(--pb-color-secondary);
+    color: var(--pb-color-secondary-foreground);
+    box-shadow: var(--pb-shadow-3d);
+    border-radius: var(--pb-radius);
 }
 html[dir="rtl"] .pb-3d {
-    box-shadow: -3px 3px 0 0 #000000;
+    box-shadow: -3px 3px 0 0 var(--pb-color-border);
 }
 .pb-3d:hover {
     transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0 0 #000000;
+    box-shadow: 2px 2px 0 0 var(--pb-color-border);
 }
 html[dir="rtl"] .pb-3d:hover {
     transform: translate(-1px, 1px);
-    box-shadow: -2px 2px 0 0 #000000;
+    box-shadow: -2px 2px 0 0 var(--pb-color-border);
 }
 .pb-3d:active {
     transform: translate(3px, 3px);
@@ -97,35 +129,38 @@ html[dir="rtl"] .pb-3d:active {
     box-shadow: none;
 }
 
-/* Inverted 3D (black bg) */
 .pb-3d-dark {
-    @apply border-2 border-white bg-black text-white inline-flex items-center justify-center transition-all;
-    box-shadow: 3px 3px 0 0 #ffffff;
+    @apply border-2 inline-flex items-center justify-center transition-all;
+    border-color: var(--pb-color-secondary);
+    background: var(--pb-color-primary);
+    color: var(--pb-color-primary-foreground);
+    box-shadow: var(--pb-shadow-3d-dark);
+    border-radius: var(--pb-radius);
 }
 html[dir="rtl"] .pb-3d-dark {
-    box-shadow: -3px 3px 0 0 #ffffff;
+    box-shadow: -3px 3px 0 0 var(--pb-color-secondary);
 }
 
-/* Card hover lift */
 .pb-card {
-    @apply bg-white border-2 border-black transition-transform;
+    @apply bg-white border-2 transition-transform;
+    border-color: var(--pb-color-border);
+    border-radius: var(--pb-radius);
 }
 .pb-card:hover {
     transform: translateY(-3px);
-    box-shadow: 4px 4px 0 0 #000000;
+    box-shadow: var(--pb-shadow-card);
 }
 html[dir="rtl"] .pb-card:hover {
-    box-shadow: -4px 4px 0 0 #000000;
+    box-shadow: -4px 4px 0 0 var(--pb-color-border);
 }
 
-/* Scrolling marquee */
 @keyframes pb-marquee {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@keyframes pb-marquee-rtl {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
 }
 html[dir="rtl"] .pb-marquee-track {
     animation: pb-marquee-rtl 35s linear infinite;
@@ -133,43 +168,30 @@ html[dir="rtl"] .pb-marquee-track {
 html[dir="ltr"] .pb-marquee-track {
     animation: pb-marquee 35s linear infinite;
 }
-@keyframes pb-marquee-rtl {
-    0% {
-        transform: translateX(-50%);
-    }
-    100% {
-        transform: translateX(0);
-    }
-}
 
-/* Hide scrollbar but keep scroll */
 .pb-scroll-x {
     overflow-x: auto;
     scrollbar-width: none;
 }
-.pb-scroll-x::-webkit-scrollbar {
-    display: none;
-}
+.pb-scroll-x::-webkit-scrollbar { display: none; }
 
-/* Discount badge */
 .pb-badge {
-    @apply absolute top-0 bg-black text-white px-2 py-1 text-xs font-bold tracking-wider;
+    @apply absolute top-0 px-2 py-1 text-xs font-bold tracking-wider;
+    background: var(--pb-color-primary);
+    color: var(--pb-color-primary-foreground);
 }
-html[dir="rtl"] .pb-badge {
-    right: 0;
-}
-html[dir="ltr"] .pb-badge {
-    left: 0;
-}
+html[dir="rtl"] .pb-badge { right: 0; }
+html[dir="ltr"] .pb-badge { left: 0; }
 
-/* Logo box */
 .pb-logo-box {
-    @apply bg-white text-black px-4 py-1 font-bold tracking-[0.25em] border-2 border-white;
-    font-family: "Playfair Display", serif;
+    @apply px-4 py-1 font-bold tracking-[0.25em] border-2;
+    background: var(--pb-color-secondary);
+    color: var(--pb-color-secondary-foreground);
+    border-color: var(--pb-color-secondary);
+    font-family: var(--pb-font-en-head);
 }
 
-/* Selection */
 ::selection {
-    background: #000;
-    color: #fff;
+    background: var(--pb-color-primary);
+    color: var(--pb-color-primary-foreground);
 }

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import api from "@/lib/api";
+import { applyTheme, themeConfig } from "@/config/theme";
 
 const AppContext = createContext(null);
 
@@ -7,7 +8,9 @@ const CART_KEY = "pb_cart_v1";
 const LANG_KEY = "pb_lang";
 
 export function AppProvider({ children }) {
-  const [lang, setLangState] = useState(() => localStorage.getItem(LANG_KEY) || "ar");
+  const [lang, setLangState] = useState(
+    () => localStorage.getItem(LANG_KEY) || themeConfig.locale.defaultLanguage
+  );
   const [user, setUser] = useState(null);
   const [loadingUser, setLoadingUser] = useState(true);
   const [cart, setCart] = useState(() => {
@@ -29,7 +32,11 @@ export function AppProvider({ children }) {
     setLangState(newLang);
   }, []);
 
-  // Update html lang/dir
+  // Update html lang/dir & apply theme variables once
+  useEffect(() => {
+    applyTheme(themeConfig);
+  }, []);
+
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";

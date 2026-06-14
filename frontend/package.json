@@ -62,7 +62,11 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
+    "build": "CI=false craco build",
+    "build:vercel": "CI=false craco build",
+    "build:prod": "GENERATE_SOURCEMAP=false CI=false craco build",
+    "serve": "npx serve -s build -l 3000",
+    "lint": "eslint src --max-warnings=0",
     "test": "craco test"
   },
   "browserslist": {
